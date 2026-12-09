@@ -1,4 +1,4 @@
-# 🏛️ Generic Enterprise Backend Architecture Research & Prototype
+#  Generic Enterprise Backend Architecture Research & Prototype
 *Industry-Independent Modular Monolithic Backend Inspired by Palantir Foundry*
 
 ---

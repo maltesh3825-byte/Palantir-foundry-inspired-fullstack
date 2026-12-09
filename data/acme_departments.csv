@@ -1,0 +1,6 @@
+dept_id,dept_name,budget_usd,location
+DEPT-01,  Engineering ,1250000,San Francisco
+DEPT-02,Product & Design,650000,New York
+DEPT-03,Data Operations,890000,Austin
+DEPT-02,Product & Design,650000,New York
+DEPT-04,Human Resources,,Chicago

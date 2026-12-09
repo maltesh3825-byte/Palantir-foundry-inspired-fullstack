@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enterprise Data Platform — Foundry-Inspired Suite</title>
+  <link rel="stylesheet" href="/static/styles.css?v=5" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">EDP</div>
+      <div>
+        <h1>Enterprise Data Platform</h1>
+        <p class="subtitle">Modular Monolith · Quiver · Vertex · Workshop · Contour · Lineage</p>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <div class="pill" id="latency-pill" title="Measured by RequestLoggingAndTimingMiddleware">
+        Latency: <strong id="latency-val">—</strong> ms
+      </div>
+      <div class="tenant-badge" id="tenant-badge">Not signed in</div>
+      <select id="quick-account-select" class="select-input" title="Quick switch demo tenant/role">
+        <option value="">Switch Demo Account…</option>
+      </select>
+      <button id="reset-demo-btn" class="btn btn-secondary">Reset Demo DB</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="overview">Quiver · Analytics</button>
+    <button class="tab" data-tab="ontology">Vertex · Ontology Graph</button>
+    <button class="tab" data-tab="workshop">Workshop · Operations</button>
+    <button class="tab" data-tab="contour">Contour · Raw Explorer</button>
+    <button class="tab" data-tab="lineage">Data Lineage</button>
+    <button class="tab" data-tab="security">Security &amp; Audit</button>
+  </nav>
+
+  <main class="container">
+    <div id="toast-banner" class="toast hidden"></div>
+
+    <!-- TAB 1: QUIVER ANALYTICS -->
+    <section id="tab-overview" class="tab-panel active">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Registered Datasets</span>
+          <span class="kpi-value" id="kpi-datasets">0</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Ontology ObjectTypes</span>
+          <span class="kpi-value" id="kpi-object-types">0</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Materialized Instances</span>
+          <span class="kpi-value" id="kpi-instances">0</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Ontology Links</span>
+          <span class="kpi-value" id="kpi-links">0</span>
+        </div>
+      </div>
+
+      <!-- Quiver Dynamic Metric Analyzer -->
+      <div class="card">
+        <div class="card-header">
+          <h2>Quiver · Dynamic Metric &amp; Aggregation Analyzer</h2>
+          <div class="inline-form">
+            <select id="quiver-ot-select" class="select-input"></select>
+            <select id="quiver-metric-select" class="select-input"></select>
+          </div>
+        </div>
+        <div class="quiver-stats" id="quiver-stats"></div>
+        <div id="quiver-chart" class="bar-chart"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2>Materialized Ontology Objects by Type</h2>
+            <span class="tag">Tenant-Scoped</span>
+          </div>
+          <div id="chart-ontology" class="bar-chart"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Cumulative Data Cleaning Metrics</h2>
+            <span class="tag">Pandas Pipeline</span>
+          </div>
+          <div id="chart-quality" class="bar-chart"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Pipeline Execution History</h2>
+          <span class="tag" id="runs-count-tag">0 runs</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Run ID</th>
+                <th>Dataset</th>
+                <th>Status</th>
+                <th>Records Read</th>
+                <th>Duplicates Removed</th>
+                <th>Nulls Imputed</th>
+                <th>Records Loaded</th>
+              </tr>
+            </thead>
+            <tbody id="runs-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: VERTEX ONTOLOGY GRAPH -->
+    <section id="tab-ontology" class="tab-panel">
+      <div class="vertex-shell card">
+        <div class="vertex-toolbar">
+          <div class="vertex-toolbar-group">
+            <span class="vertex-title">Vertex · Ontology Network</span>
+            <div class="btn-group">
+              <button id="graph-mode-instances" class="btn-chip active">Instances</button>
+              <button id="graph-mode-schema" class="btn-chip">Schema (Types)</button>
+            </div>
+            <div class="btn-group">
+              <button id="layout-dag" class="btn-chip active">DAG (Left → Right)</button>
+              <button id="layout-radial" class="btn-chip">Radial</button>
+            </div>
+          </div>
+
+          <div class="vertex-toolbar-group">
+            <button id="search-around-btn" class="btn-chip" title="Focus only the selected node and its connected neighbors">Search Around</button>
+            <button id="zoom-out-btn" class="btn-chip" title="Zoom Out">−</button>
+            <button id="zoom-fit-btn" class="btn-chip" title="Reset View">Fit</button>
+            <button id="zoom-in-btn" class="btn-chip" title="Zoom In">+</button>
+          </div>
+        </div>
+
+        <div class="vertex-layers" id="graph-layer-pills"></div>
+
+        <div class="vertex-canvas-wrap">
+          <svg id="ontology-graph" class="vertex-svg"></svg>
+          <div class="vertex-legend" id="vertex-legend"></div>
+        </div>
+
+        <div id="vertex-inspector" class="vertex-inspector hidden">
+          <div class="inspector-head">
+            <div>
+              <span class="tag" id="insp-type-tag">Type</span>
+              <strong id="insp-title">Selected Object</strong>
+              <code id="insp-key">KEY</code>
+            </div>
+            <button id="insp-close-btn" class="btn-chip">Close</button>
+          </div>
+          <div class="inspector-grid">
+            <div>
+              <h4>Properties</h4>
+              <div id="insp-props" class="insp-props"></div>
+            </div>
+            <div>
+              <h4>Connected Neighbors (Search Around)</h4>
+              <div id="insp-neighbors" class="insp-neighbors"></div>
+            </div>
+            <div>
+              <h4>Metric Comparison (Series)</h4>
+              <div id="insp-series" class="insp-series"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2>ObjectTypes &amp; LinkTypes</h2>
+            <span class="tag" id="ot-count-tag">0 types</span>
+          </div>
+          <div id="object-types-list" class="type-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Active ObjectLinks</h2>
+            <span class="tag" id="links-count-tag">0 links</span>
+          </div>
+          <div class="table-wrap compact">
+            <table>
+              <thead>
+                <tr>
+                  <th>Source</th>
+                  <th>Relationship</th>
+                  <th>Target</th>
+                </tr>
+              </thead>
+              <tbody id="links-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 id="instances-title">Materialized ObjectInstances</h2>
+          <input type="text" id="instance-search" class="text-input" placeholder="Filter instances by key or property…" />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Instance ID</th>
+                <th>External Key</th>
+                <th>Properties (Cleaned JSON)</th>
+              </tr>
+            </thead>
+            <tbody id="instances-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Create New ObjectType (Tests ADMIN/EDITOR RBAC)</h2>
+          <span class="tag">POST /api/v1/ontology/object-types</span>
+        </div>
+        <form id="create-ot-form" class="inline-form">
+          <input type="text" id="ot-api-name" class="text-input" placeholder="api_name (e.g. Warehouse)" required />
+          <input type="text" id="ot-display-name" class="text-input" placeholder="display_name (e.g. Warehouse)" required />
+          <input type="text" id="ot-pk-field" class="text-input" placeholder="primary_key_field (e.g. wh_id)" required />
+          <button type="submit" class="btn btn-primary">Create ObjectType</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 3: WORKSHOP OPERATIONAL APP -->
+    <section id="tab-workshop" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2>Workshop · Operational Object Action (Write-Back)</h2>
+            <span class="tag">POST /api/v1/ontology/objects/{id}/action</span>
+          </div>
+          <p class="hint" style="margin-bottom:0.85rem;">
+            Modify live Ontology object properties (e.g., adjust <code>budget_usd</code>, <code>salary_usd</code>, <code>stock_qty</code>, or <code>status</code>). Every action is RBAC-checked and recorded in <code>audit_logs</code>.
+          </p>
+          <form id="workshop-action-form" class="stack-form">
+            <label class="form-label">Target Object Instance
+              <select id="ws-instance-select" class="select-input"></select>
+            </label>
+            <div class="grid-2-tight">
+              <label class="form-label">Property Key
+                <select id="ws-prop-key" class="select-input"></select>
+              </label>
+              <label class="form-label">New Value
+                <input type="text" id="ws-prop-val" class="text-input" placeholder="Enter new value" required />
+              </label>
+            </div>
+            <label class="form-label">Action Name (Audit Label)
+              <input type="text" id="ws-action-name" class="text-input" value="UPDATE_OPERATIONAL_METRIC" required />
+            </label>
+            <button type="submit" class="btn btn-primary">Execute Operational Action</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Trigger Ingestion Pipelines</h2>
+            <span class="tag">POST /api/v1/pipelines/run/{id}</span>
+          </div>
+          <div id="datasets-list" class="stack-list"></div>
+          <h3 class="subhead">Registered Connectors</h3>
+          <div id="connectors-list" class="stack-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CONTOUR RAW TABLE EXPLORER -->
+    <section id="tab-contour" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2>Contour · Raw Staged Data Explorer &amp; Point-and-Click Aggregation</h2>
+          <div class="inline-form">
+            <select id="contour-ds-select" class="select-input"></select>
+            <input type="text" id="contour-filter-input" class="text-input" placeholder="Filter raw rows…" />
+          </div>
+        </div>
+        <p class="hint" style="margin-bottom:0.85rem;">
+          Inspect immutable raw records in <code>raw_records</code> (including messy whitespace, duplicates, and nulls before Pandas cleaning) and run no-code Group-By aggregations.
+        </p>
+
+        <div class="contour-agg-bar">
+          <span>Group By:</span>
+          <select id="contour-groupby-select" class="select-input"></select>
+          <span>Aggregate Numeric Column:</span>
+          <select id="contour-aggcol-select" class="select-input"></select>
+        </div>
+
+        <div class="grid-2" style="margin-top:1rem;">
+          <div>
+            <h3 class="subhead">Group-By Summary</h3>
+            <div class="table-wrap compact">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Group Value</th>
+                    <th>Row Count</th>
+                    <th>Sum</th>
+                    <th>Average</th>
+                  </tr>
+                </thead>
+                <tbody id="contour-agg-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <h3 class="subhead">Raw Staged Rows (<span id="contour-row-count">0</span>)</h3>
+            <div class="table-wrap compact">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Raw ID</th>
+                    <th>Batch</th>
+                    <th>Raw Payload (Pre-Cleaning)</th>
+                  </tr>
+                </thead>
+                <tbody id="contour-raw-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: DATA LINEAGE -->
+    <section id="tab-lineage" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2>Data Lineage · End-to-End Pipeline Dependency Graph</h2>
+          <span class="tag">Connector → Dataset → PipelineRun → ObjectType</span>
+        </div>
+        <p class="hint" style="margin-bottom:0.85rem;">
+          Trace where every Ontology <code>ObjectType</code> comes from—upstream source connectors, staged datasets, and latest Pandas cleaning metrics.
+        </p>
+        <div class="vertex-canvas-wrap">
+          <svg id="lineage-svg" viewBox="0 0 920 340" class="lineage-svg"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: SECURITY & AUDIT LOGS -->
+    <section id="tab-security" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2>Multi-Tenant &amp; RBAC Live Verification</h2>
+          <button id="test-cross-tenant-btn" class="btn btn-danger">Test Cross-Tenant Access (404)</button>
+        </div>
+        <p class="hint">
+          Switch to <strong>Bob (VIEWER)</strong> in the top bar and try creating an ObjectType, running a Workshop Action, or viewing Audit Logs to see <code>403 Forbidden</code> RBAC enforcement.
+        </p>
+        <div id="security-test-result" class="code-box hidden"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Immutable Audit Trail (ADMIN Only)</h2>
+          <span class="tag">GET /api/v1/audit-logs</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Action</th>
+                <th>Resource</th>
+                <th>Resource ID</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody id="audit-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js?v=5"></script>
+</body>
+</html>

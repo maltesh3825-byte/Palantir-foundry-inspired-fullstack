@@ -1,0 +1,6 @@
+sku,product_name,category,unit_price,stock_qty
+SKU-9001,Industrial Sensor X1,Hardware,249.99,120
+SKU-9002,Edge Compute Node,Hardware,899.00,45
+SKU-9003,Telemetry License (Annual),Software,1200.00,999
+SKU-9002,Edge Compute Node,Hardware,899.00,45
+SKU-9004,Rack Mount Kit,,75.50,

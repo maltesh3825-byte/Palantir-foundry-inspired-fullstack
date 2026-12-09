@@ -1,0 +1,12 @@
+tracking_number,company_code,vehicle_plate,driver_license,origin,destination,status,weight_kg,dispatch_time,delivered_time,delay_minutes
+TRK-1001,LOG-CORP-A,KA-01-EA-1001,DL-54321-A,Warehouse Alpha - Bengaluru,Retail Hub - Electronic City,Delivered,450.5,2026-11-20 08:30:00,2026-11-20 10:45:00,0
+TRK-1002,LOG-CORP-A,KA-01-EA-1002,DL-54322-B,Warehouse Alpha - Bengaluru,Fulfillment Center - Whitefield,Delayed,1200.0,2026-11-20 09:15:00,2026-11-20 13:30:00,75
+TRK-1003,LOG-CORP-B,KA-02-MB-2001,DL-87651-C,Distribution Center - Mumbai,Port Logistics - Navi Mumbai,Delivered,890.0,2026-11-20 07:00:00,2026-11-20 09:20:00,0
+TRK-1004,LOG-CORP-A,KA-01-EA-1001,DL-54321-A,Warehouse Alpha - Bengaluru,Depot North - Yelahanka,In_Transit,340.0,2026-11-20 14:00:00,,0
+TRK-1005,LOG-CORP-B,KA-02-MB-2002,DL-87652-D,Distribution Center - Mumbai,City Central - Andheri,Failed,150.0,2026-11-20 10:00:00,2026-11-20 12:10:00,130
+TRK-1006,LOG-CORP-A,KA-01-EA-1002,DL-54322-B,Warehouse Alpha - Bengaluru,Industrial Zone - Peenya,Delivered,670.0,2026-11-20 15:30:00,2026-11-20 17:15:00,0
+TRK-1007,LOG-CORP-B,KA-02-MB-2001,DL-87651-C,Distribution Center - Mumbai,Express Cargo - Thane,Delayed,2100.0,2026-11-20 11:30:00,2026-11-20 15:00:00,90
+TRK-1008,LOG-CORP-A,KA-01-EA-1003,DL-54323-E,Depot South - Koramangala,Tech Park - Bellandur,Delivered,180.5,2026-11-20 13:00:00,2026-11-20 14:15:00,0
+TRK-1002,LOG-CORP-A,KA-01-EA-1002,DL-54322-B,Warehouse Alpha - Bengaluru,Fulfillment Center - Whitefield,Delayed,1200.0,2026-11-20 09:15:00,2026-11-20 13:30:00,75
+TRK-1009,LOG-CORP-B,KA-02-MB-2002,DL-87652-D,Distribution Center - Mumbai,,In_Transit,,2026-11-20 16:00:00,,0
+TRK-1010,LOG-CORP-A,KA-01-EA-1001,DL-54321-A,Warehouse Alpha - Bengaluru,Airport Cargo - Devanahalli,Delivered,980.0,2026-11-20 17:00:00,2026-11-20 18:40:00,0

@@ -1,0 +1,66 @@
+[
+  {
+    "manifest_id": "MNF-2026-901",
+    "carrier": "LogiTrans Enterprise",
+    "carrier_code": "LOG-CORP-A",
+    "batch_date": "2026-11-21",
+    "items": [
+      {
+        "tracking_number": "TRK-2001",
+        "vehicle_plate": "KA-01-EA-1001",
+        "driver_license": "DL-54321-A",
+        "origin": "Bengaluru Hub",
+        "destination": "Mysuru Distribution Point",
+        "status": "Delivered",
+        "weight_kg": 520.0,
+        "dispatch_time": "2026-11-21 06:00:00",
+        "delivered_time": "2026-11-21 09:30:00",
+        "delay_minutes": 0
+      },
+      {
+        "tracking_number": "TRK-2002",
+        "vehicle_plate": "KA-01-EA-1003",
+        "driver_license": "DL-54323-E",
+        "origin": "Bengaluru Hub",
+        "destination": "Mangaluru Port Depot",
+        "status": "Delayed",
+        "weight_kg": 1850.0,
+        "dispatch_time": "2026-11-21 05:30:00",
+        "delivered_time": "2026-11-21 14:15:00",
+        "delay_minutes": 105
+      }
+    ]
+  },
+  {
+    "manifest_id": "MNF-2026-902",
+    "carrier": "FastTrack Cargo Ltd",
+    "carrier_code": "LOG-CORP-B",
+    "batch_date": "2026-11-21",
+    "items": [
+      {
+        "tracking_number": "TRK-2003",
+        "vehicle_plate": "KA-02-MB-2001",
+        "driver_license": "DL-87651-C",
+        "origin": "Mumbai Central Depot",
+        "destination": "Pune Industrial Park",
+        "status": "Delivered",
+        "weight_kg": 740.0,
+        "dispatch_time": "2026-11-21 08:00:00",
+        "delivered_time": "2026-11-21 11:10:00",
+        "delay_minutes": 0
+      },
+      {
+        "tracking_number": "TRK-2004",
+        "vehicle_plate": "KA-02-MB-2002",
+        "driver_license": "DL-87652-D",
+        "origin": "Mumbai Central Depot",
+        "destination": "Nashik Logistics Zone",
+        "status": "In_Transit",
+        "weight_kg": 430.0,
+        "dispatch_time": "2026-11-21 12:00:00",
+        "delivered_time": null,
+        "delay_minutes": 0
+      }
+    ]
+  }
+]

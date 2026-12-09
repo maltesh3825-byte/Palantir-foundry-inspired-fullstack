@@ -1,0 +1,3 @@
+.platform_secret
+__pycache__/
+*.py[cod]

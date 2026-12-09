@@ -1,0 +1,42 @@
+[
+  {
+    "emp_id": "EMP-101",
+    "full_name": "Alice Vance",
+    "dept_id": "DEPT-01",
+    "job_title": "Principal Architect",
+    "salary_usd": 185000,
+    "status": "ACTIVE"
+  },
+  {
+    "emp_id": "EMP-102",
+    "full_name": "Marcus Chen",
+    "dept_id": "DEPT-03",
+    "job_title": "Data Engineer",
+    "salary_usd": 145000,
+    "status": "ACTIVE"
+  },
+  {
+    "emp_id": "EMP-103",
+    "full_name": "Elena Rostova",
+    "dept_id": "DEPT-02",
+    "job_title": "Product Lead",
+    "salary_usd": null,
+    "status": "ACTIVE"
+  },
+  {
+    "emp_id": "EMP-101",
+    "full_name": "Alice Vance",
+    "dept_id": "DEPT-01",
+    "job_title": "Principal Architect",
+    "salary_usd": 185000,
+    "status": "ACTIVE"
+  },
+  {
+    "emp_id": "EMP-104",
+    "full_name": "David Kim",
+    "dept_id": "DEPT-04",
+    "job_title": "People Partner",
+    "salary_usd": 110000,
+    "status": "ON_LEAVE"
+  }
+]
